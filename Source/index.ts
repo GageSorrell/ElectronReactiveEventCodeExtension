@@ -5,7 +5,7 @@
  * @license   MIT
  */
 
-import { type CliConfig, DeclareEvents, GetConfig } from "electron-reactive-event-cli";
+import { type CliConfig, DeclareEvents, GetConfig } from "reactive-event-cli";
 import {
     type Disposable,
     type ExtensionContext,
@@ -89,7 +89,7 @@ async function RunNpmCommand(
 export function activate(Context: ExtensionContext): void
 {
     OutputChannel = window.createOutputChannel(
-        "Electron Reactive Event",
+        "Reactive Event",
         { log: true }
     );
 
@@ -121,13 +121,13 @@ export function activate(Context: ExtensionContext): void
                 {
                     const Config: CliConfig = await GetConfig(dirname(Document.fileName));
                     // @TODO Check that the directory of the `AugmentationModulePath` exists.
-                    // await RunNpmCommand("npm exec electron-reactive-event-cli declare-events");
+                    // await RunNpmCommand("npm exec reactive-event-cli declare-events");
                     await DeclareEvents(dirname(Document.fileName));
                 }
                 catch
                 {
                     /* eslint-disable-next-line @stylistic/max-len */
-                    OutputChannel.appendLine(`Could not find an electron-reactive-event-cli config file corresponding to module ${ Document.fileName }.`);
+                    OutputChannel.appendLine(`Could not find an reactive-event-cli config file corresponding to module ${ Document.fileName }.`);
                 }
             }
         }
